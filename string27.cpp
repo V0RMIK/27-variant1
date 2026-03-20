@@ -2,6 +2,7 @@
 #include <string>
 using namespace std;
 
+// Пояснения, чтобы было понятней. Это не нейронка!
 // Извлекает следующий токен из текста, начиная с позиции pos
 string getToken(const string& text, size_t& pos) {
     while (pos < text.size() && text[pos] == ' ') pos++;
