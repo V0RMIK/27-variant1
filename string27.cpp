@@ -2,14 +2,12 @@
 #include <string>
 using namespace std;
 
-// Пояснения, чтобы было понятней. Это не нейронка!
-// Извлекает следующий токен из текста, начиная с позиции pos
+// извлекает следующий токен из текста, начиная с позиции pos
 string getToken(const string& text, size_t& pos) {
     while (pos < text.size() && text[pos] == ' ') pos++;
     size_t start = pos;
     while (pos < text.size() && text[pos] != ' ') pos++;
     string tok = text.substr(start, pos - start);
-    // Убираем знаки препинания в конце
     while (!tok.empty() && (tok.back() == ',' || tok.back() == '.' || tok.back() == ';'))
         tok.pop_back();
     return tok;
@@ -34,7 +32,7 @@ int main() {
     cout << "Введите текст: ";
     getline(cin, text);
 
-    // Собираем токены
+    // собираем токены
     string tokens[1000];
     int n = 0;
     size_t pos = 0;
@@ -43,7 +41,7 @@ int main() {
         if (!t.empty()) tokens[n++] = t;
     }
 
-    // Ищем паттерн: [в/В] [город] [число] [магазин*]
+    // ищем паттерн: [в/В] [город] [число] [магазин*]
     for (int i = 0; i + 3 < n; i++) {
         if ((tokens[i] == "в" || tokens[i] == "В")
             && isNumber(tokens[i + 2])
